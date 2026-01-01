@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fajrush - Linktree</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-color: #0a192f;
+            --secondary-color: #112240;
+            --accent-color: #64ffda;
+            --text-color: #e6f1ff;
+            --text-secondary: #8892b0;
+        }
+
+        body {
+            background-color: var(--primary-color);
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(28, 58, 103, 0.3) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(100, 255, 218, 0.1) 0%, transparent 20%);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+            padding: 20px;
+        }
+
+        /* Header Section */
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .profile-pic {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            border: 4px solid var(--accent-color);
+            overflow: hidden;
+            position: relative;
+            background-color: var(--secondary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .profile-pic i {
+            font-size: 70px;
+            color: var(--accent-color);
+        }
+
+        .name {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 5px;
+            letter-spacing: 1px;
+            background: linear-gradient(to right, var(--accent-color), #4dabf7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .title {
+            color: var(--text-secondary);
+            font-size: 18px;
+            margin-bottom: 30px;
+        }
+
+        /* Marquee Section */
+        .marquee-container {
+            background-color: var(--secondary-color);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border-left: 4px solid var(--accent-color);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .marquee-container:before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(100, 255, 218, 0.1), transparent);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .marquee-label {
+            display: flex;
+            align-items: center;
+            color: var(--accent-color);
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .marquee-label i {
+            margin-right: 8px;
+        }
+
+        .marquee-text {
+            font-size: 16px;
+            color: var(--text-color);
+            font-weight: 500;
+            white-space: nowrap;
+            overflow: hidden;
+        }
+
+        /* Links Section */
+        .links-container {
+            margin-bottom: 40px;
+        }
+
+        .link-item {
+            background-color: var(--secondary-color);
+            border-radius: 10px;
+            padding: 18px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: var(--text-color);
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(100, 255, 218, 0.1);
+        }
+
+        .link-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            border-color: var(--accent-color);
+            background-color: rgba(100, 255, 218, 0.05);
+        }
+
+        .link-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: rgba(100, 255, 218, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-size: 22px;
+            color: var(--accent-color);
+        }
+
+        .link-text {
+            flex-grow: 1;
+        }
+
+        .link-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .link-desc {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        /* Footer Section */
+        .footer {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(136, 146, 176, 0.2);
+            width: 100%;
+        }
+
+        .email-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .email-label {
+            display: flex;
+            align-items: center;
+            color: var(--text-secondary);
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .email-label i {
+            margin-right: 8px;
+            color: var(--accent-color);
+        }
+
+        .email-address {
+            color: var(--accent-color);
+            font-weight: 500;
+            font-size: 16px;
+        }
+
+        .telegram-info {
+            background-color: var(--secondary-color);
+            border-radius: 10px;
+            padding: 15px;
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            border: 1px dashed rgba(100, 255, 218, 0.3);
+        }
+
+        .telegram-info strong {
+            color: var(--accent-color);
+        }
+
+        .copyright {
+            color: var(--text-secondary);
+            font-size: 14px;
+            margin-top: 10px;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .profile-pic {
+                width: 120px;
+                height: 120px;
+            }
+            
+            .name {
+                font-size: 28px;
+            }
+            
+            .marquee-text {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <div class="header">
+            <div class="profile-pic">
+                <i class="fas fa-user-astronaut"></i>
+            </div>
+            <h1 class="name">FAJRUSH</h1>
+            <p class="title">Personal Link Collection</p>
+        </div>
+
+        <!-- Marquee Section -->
+        <div class="marquee-container">
+            <div class="marquee-label">
+                <i class="fas fa-bullhorn"></i>
+                <span>PENGUMUMAN</span>
+            </div>
+            <div class="marquee-text" id="marquee-text">
+                SELAMAT DATANG DI WEBSITE FAJRUSH, SELAMAT TAHUN BARU 2026 DAN SELAMAT HARI RAYA NATAL 2025
+            </div>
+        </div>
+
+        <!-- Links Section -->
+        <div class="links-container">
+            <a href="https://www.instagram.com/fajrush33" target="_blank" class="link-item">
+                <div class="link-icon">
+                    <i class="fab fa-instagram"></i>
+                </div>
+                <div class="link-text">
+                    <div class="link-title">Instagram</div>
+                    <div class="link-desc">@fajrush33 - Follow untuk update terbaru</div>
+                </div>
+                <i class="fas fa-external-link-alt" style="color: var(--text-secondary);"></i>
+            </a>
+
+            <a href="https://sociabuzz.com/fajrush/tribe" target="_blank" class="link-item">
+                <div class="link-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="link-text">
+                    <div class="link-title">Social Buzz</div>
+                    <div class="link-desc">fajrush/tribe - Join komunitas saya</div>
+                </div>
+                <i class="fas fa-external-link-alt" style="color: var(--text-secondary);"></i>
+            </a>
+        </div>
+
+        <!-- Footer Section -->
+        <div class="footer">
+            <div class="email-section">
+                <div class="email-label">
+                    <i class="fas fa-envelope"></i>
+                    <span>EMAIL KONTAK</span>
+                </div>
+                <div class="email-address">fajrushbusiness.id@gmail.com</div>
+            </div>
+
+            <div class="telegram-info">
+                <p><strong>Fitur Teks Berjalan Terkontrol:</strong> Teks berjalan di atas dapat diubah melalui Bot Telegram <strong>@FajrushMarqueeBot</strong> (ID: 8322973156). Hanya admin yang dapat mengubah teks untuk mencegah perubahan iseng.</p>
+            </div>
+
+            <div class="copyright">
+                &copy; 2025-2026 Fajrush. All rights reserved.
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript untuk marquee dan koneksi Telegram (simulasi) -->
+    <script>
+        // Fungsi untuk membuat efek teks berjalan (marquee)
+        function createMarqueeEffect() {
+            const marqueeText = document.getElementById('marquee-text');
+            const text = marqueeText.textContent;
+            marqueeText.innerHTML = '';
+            
+            // Membuat span untuk setiap karakter dengan animasi delay
+            for(let i = 0; i < text.length; i++) {
+                const charSpan = document.createElement('span');
+                charSpan.textContent = text[i];
+                charSpan.style.animationDelay = `${i * 0.05}s`;
+                charSpan.style.display = 'inline-block';
+                charSpan.style.animation = `wave 2s infinite`;
+                charSpan.style.animationDelay = `${i * 0.1}s`;
+                marqueeText.appendChild(charSpan);
+            }
+            
+            // Tambahkan style untuk animasi wave
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes wave {
+                    0%, 40%, 100% {
+                        transform: translateY(0);
+                        color: var(--text-color);
+                    }
+                    20% {
+                        transform: translateY(-5px);
+                        color: var(--accent-color);
+                    }
+                }
+            `;
+            document.head.appendChild(style);
+        }
+
+        // Simulasi perubahan teks dari Telegram (dalam implementasi nyata, ini akan terhubung ke backend)
+        function simulateTelegramUpdate() {
+            // Ini adalah simulasi saja
+            // Dalam implementasi nyata, Anda perlu:
+            // 1. Membuat bot Telegram dengan token yang diberikan
+            // 2. Membuat endpoint backend untuk menerima update dari Telegram
+            // 3. Menggunakan WebSocket atau polling untuk update real-time
+            
+            console.log("Untuk koneksi Telegram nyata:");
+            console.log("1. Buat bot dengan token: 8322973156:AAFSN9p1l6pv_U63GK4oRGP8S3iAO13NVJo");
+            console.log("2. Set webhook ke endpoint backend Anda");
+            console.log("3. Hanya izinkan admin (user ID tertentu) untuk mengubah teks");
+            console.log("4. Backend mengupdate database dan mengirim update ke frontend via WebSocket");
+            
+            // Simulasi: ganti teks setelah 10 detik untuk demonstrasi
+            setTimeout(() => {
+                // Hanya contoh - dalam implementasi nyata, ini akan dipicu oleh WebSocket
+                document.getElementById('marquee-text').textContent = "TERIMA KASIH TELAH MENGUNJUNGI WEBSITE FAJRUSH - UPDATE DARI TELEGRAM";
+                createMarqueeEffect();
+            }, 10000);
+        }
+
+        // Fungsi untuk menyalin email ke clipboard
+        function setupEmailCopy() {
+            const emailElement = document.querySelector('.email-address');
+            emailElement.addEventListener('click', function() {
+                const email = this.textContent;
+                navigator.clipboard.writeText(email).then(() => {
+                    const originalText = this.textContent;
+                    this.textContent = 'Email disalin!';
+                    this.style.color = '#4CAF50';
+                    
+                    setTimeout(() => {
+                        this.textContent = originalText;
+                        this.style.color = '';
+                    }, 2000);
+                });
+            });
+        }
+
+        // Inisialisasi saat halaman dimuat
+        document.addEventListener('DOMContentLoaded', function() {
+            createMarqueeEffect();
+            setupEmailCopy();
+            simulateTelegramUpdate();
+            
+            // Tambahkan event listener untuk link
+            document.querySelectorAll('.link-item').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    // Efek visual saat link diklik
+                    this.style.transform = 'scale(0.98)';
+                    setTimeout(() => {
+                        this.style.transform = '';
+                    }, 200);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
